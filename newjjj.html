@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ChatBox </title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f0f0f0;
+      margin: 0;
+      padding: 0;
+    }
+
+    .container {
+      width: 500px;
+      margin: 50px auto;
+      background-color: #fff;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      display: flex;
+      flex-direction: column;
+      height: 600px;
+    }
+
+    .head {
+      background-color: palevioletred;
+      color: white;
+      text-align: center;
+      padding: 15px;
+      border-top-left-radius: 10px;
+      border-top-right-radius: 10px;
+    }
+
+    .chat-box {
+      flex: 1;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      overflow-y: auto;
+    }
+
+    .message {
+      max-width: 75%;
+      padding: 10px;
+      border-radius: 10px;
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+
+    .user {
+      background-color: #e1f5fe;
+      align-self: flex-start;
+    }
+
+    .other {
+      background-color: #fce4ec;
+      align-self: flex-end;
+      color: black;
+    }
+
+    /* Gradient background when scrolling */
+    .other.scrolling {
+      background: linear-gradient(90deg, #f48fb1, #f06292);
+      color: white;
+    }
+
+    .footer {
+      display: flex;
+      padding: 10px;
+      border-top: 1px solid #ddd;
+    }
+
+    .input-row {
+      display: flex;
+      width: 100%;
+      gap: 10px;
+    }
+
+    .input-row input {
+      flex: 1;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+
+    .input-row button {
+      padding: 10px 15px;
+      background-color: palevioletred;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .input-row button:hover {
+      background-color: #c2185b;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="head">
+      <h1>Brishna Natalia</h1>
+    </header>
+
+    <div class="chat-box" id="chatBox">
+      <div class="message user">Brishna: Hello</div>
+      <div class="message other">Alana: Hii</div>
+    </div>
+
+    <footer class="footer">
+      <div class="input-row">
+        <input type="text" id="inputUser1" placeholder="User 1 message..." />
+        <input type="text" id="inputUser2" placeholder="User 2 message..." />
+        <button onclick="sendMessage()">Send</button>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const chatBox = document.getElementById("chatBox");
+    let scrollTimeout;
+
+    function sendMessage() {
+      const input1 = document.getElementById("inputUser1");
+      const input2 = document.getElementById("inputUser2");
+      const message1 = input1.value.trim();
+      const message2 = input2.value.trim();
+
+      if (message1 !== "") {
+        const msgDiv = document.createElement("div");
+        msgDiv.classList.add("message", "user");
+        msgDiv.textContent = "Brishna: " + message1;
+        chatBox.appendChild(msgDiv);
+        input1.value = "";
+      }
+
+      if (message2 !== "") {
+        const msgDiv = document.createElement("div");
+        msgDiv.classList.add("message", "other");
+        msgDiv.textContent = "Alana: " + message2;
+        chatBox.appendChild(msgDiv);
+        input2.value = "";
+      }
+
+      chatBox.scrollTop = chatBox.scrollHeight;
+    }
+
+    function handleScroll() {
+      const others = document.querySelectorAll(".message.other");
+      others.forEach(msg => msg.classList.add("scrolling"));
+
+      clearTimeout(scrollTimeout);
+      scrollTimeout = setTimeout(() => {
+        others.forEach(msg => msg.classList.remove("scrolling"));
+      }, 300);
+    }
+
+    chatBox.addEventListener("scroll", handleScroll);
+
+    // Support Enter key
+    document.getElementById("inputUser1").addEventListener("keypress", function (e) {
+      if (e.key === "Enter") sendMessage();
+    });
+
+    document.getElementById("inputUser2").addEventListener("keypress", function (e) {
+      if (e.key === "Enter") sendMessage();
+    });
+  </script>
+</body>
+</html>
